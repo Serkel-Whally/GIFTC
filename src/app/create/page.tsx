@@ -1,74 +1,24 @@
 "use client";
-
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Copy, Gift, Heart, ImagePlus, Sparkles } from "lucide-react";
+import { useEffect,useMemo,useState } from "react";
+import { ArrowLeft,ArrowRight,Check,Copy,Crown,Gift,LockKeyhole,Palette,Sparkles } from "lucide-react";
 import { toast } from "sonner";
-
-const themes = [
-  { id: "lavender", name: "Lavender dream", color: "#a98acb", bg: "#f3edf9" },
-  { id: "sunset", name: "Golden hour", color: "#c88b69", bg: "#fbf0e8" },
-  { id: "garden", name: "Soft garden", color: "#789b83", bg: "#edf4ee" },
-];
-
-export default function CreatePage() {
-  const [name, setName] = useState("");
-  const [from, setFrom] = useState("");
-  const [date, setDate] = useState("");
-  const [message, setMessage] = useState("May this next chapter be your most beautiful one yet. Here's to more laughter, more love, and everything you've been wishing for.");
-  const [theme, setTheme] = useState("lavender");
-  const [created, setCreated] = useState(false);
-  const selectedTheme = useMemo(() => themes.find((item) => item.id === theme) ?? themes[0], [theme]);
-  const slug = (name.trim() || "your-celebration").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-
-  function createCelebration(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!name.trim() || !from.trim() || !date) {
-      toast.error("Add the celebrant's name, your name, and the date.");
-      return;
-    }
-    setCreated(true);
-    toast.success("Your preview is ready!");
-  }
-
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(`${window.location.origin}/celebration/${slug}`);
-      toast.success("Preview link copied!");
-    } catch {
-      toast.error("Copy isn't available in this browser.");
-    }
-  }
-
-  return (
-    <main className="builder-page">
-      <header className="builder-header">
-        <Link href="/" className="brand"><span className="brand-mark"><Gift size={20}/></span><span>giftc<span className="brand-dot">.</span></span></Link>
-        <span className="builder-step"><span>01</span> YOUR CELEBRATION</span>
-        <Link href="/" className="builder-exit"><ArrowLeft size={15}/> Back home</Link>
-      </header>
-      <div className="builder-wrap">
-        <div className="builder-intro"><div className="section-kicker">A LITTLE SOMETHING SPECIAL</div><h1>Let's make their<br/><em>day unforgettable.</em></h1><p>Start with the little details. You can always make it more personal later.</p></div>
-        <div className="builder-grid">
-          <form className="builder-form" onSubmit={createCelebration}>
-            <section className="builder-section"><div className="builder-section-title"><span>01</span><div><h2>The birthday star</h2><p>Who are we celebrating?</p></div></div>
-              <label className="field-label">Their name<input value={name} onChange={(e)=>setName(e.target.value)} placeholder="e.g. Jasmine" maxLength={50}/></label>
-              <label className="field-label">Your name<input value={from} onChange={(e)=>setFrom(e.target.value)} placeholder="e.g. Ama" maxLength={50}/></label>
-              <label className="field-label">Celebration date<input type="date" value={date} onChange={(e)=>setDate(e.target.value)}/></label>
-            </section>
-            <section className="builder-section"><div className="builder-section-title"><span>02</span><div><h2>Choose a feeling</h2><p>Pick a colour story for their page.</p></div></div>
-              <div className="theme-choices">{themes.map((item)=><button type="button" key={item.id} onClick={()=>setTheme(item.id)} className={theme===item.id?"theme-choice selected":"theme-choice"}><span style={{background:item.bg}}><i style={{background:item.color}}/></span><strong>{item.name}</strong>{theme===item.id&&<Check size={15}/>}</button>)}</div>
-            </section>
-            <section className="builder-section"><div className="builder-section-title"><span>03</span><div><h2>Say something lovely</h2><p>A few words they'll want to keep.</p></div></div>
-              <label className="field-label">Your birthday message<textarea rows={5} maxLength={500} value={message} onChange={(e)=>setMessage(e.target.value)} /></label><div className="field-hint">{message.length}/500 characters</div>
-            </section>
-            <button className="button button-primary button-large builder-submit" type="submit">Create my celebration <ArrowRight size={17}/></button>
-            <p className="builder-disclaimer">This creates a local preview. Account saving and public sharing will be connected with the backend.</p>
-          </form>
-          <aside className="builder-preview"><div className="preview-label"><Sparkles size={14}/> LIVE PREVIEW <span>Updates as you type</span></div><div className="builder-preview-card" style={{background:selectedTheme.bg}}><div className="builder-preview-top">A DAY ALL ABOUT YOU <span>✳</span></div><div className="builder-preview-art" style={{background:`linear-gradient(140deg,${selectedTheme.color}, #e9c8c1)`}}><div className="builder-preview-initial">{(name.trim()[0]||"J").toUpperCase()}</div><span>THE BIRTHDAY STAR</span></div><div className="builder-preview-body"><small>A LITTLE CELEBRATION FOR</small><h2>{name.trim() ? name + "'s day" : "Someone special's day"}</h2><p>{message || "A little note for someone who means the world."}</p><div className="builder-preview-from">WITH LOVE, {from.trim() ? from.toUpperCase() : "YOUR PEOPLE"} ♡</div></div></div><div className="preview-tip"><ImagePlus size={17}/><span><strong>Make it even more personal</strong>Photo uploads and music will be available in the next builder update.</span></div></aside>
-        </div>
-        {created&&<div className="created-panel"><div className="created-icon"><Heart size={21} fill="currentColor"/></div><div><strong>Your celebration preview is ready, {from}!</strong><p>We've prepared {name}'s page preview. Your details are not saved to an account yet.</p></div><button className="button button-ghost" onClick={copyLink}><Copy size={15}/> Copy preview URL</button></div>}
-      </div>
-    </main>
-  );
-}
+import { getOccasion,getTemplate,occasions,templates } from "@/lib/catalogue";
+type Draft={id:string;editToken:string;occasion:string;customOccasion:string;template:string;title:string;host:string;date:string;message:string;theme:string;published:boolean;createdAt:string};
+const palettes=[{id:"original",name:"Original",colors:["#9a78c2","#f2eafa"]},{id:"sunset",name:"Golden hour",colors:["#c88b69","#fbf0e8"]},{id:"garden",name:"Soft garden",colors:["#789b83","#edf5f0"]},{id:"midnight",name:"Midnight",colors:["#453653","#eee7f5"]}];
+export default function CreatePage(){const [occasionId,setOccasionId]=useState("birthday");const [templateId,setTemplateId]=useState("birthday-sunshine");const [title,setTitle]=useState("");const [host,setHost]=useState("");const [date,setDate]=useState("");const [message,setMessage]=useState("May this next chapter be your most beautiful one yet. Here's to more laughter, more love, and everything you've been wishing for.");const [theme,setTheme]=useState("original");const [customOccasion,setCustomOccasion]=useState("");const [draft,setDraft]=useState<Draft|null>(null);const [step,setStep]=useState(1);const [ready,setReady]=useState(false);
+useEffect(()=>{const params=new URLSearchParams(window.location.search);const o=params.get("occasion");const t=params.get("template");if(o&&occasions.some((x)=>x.id===o))setOccasionId(o);if(t&&getTemplate(t))setTemplateId(t);setReady(true);},[]);
+const occasion=getOccasion(occasionId);const occasionTemplates=templates.filter((t)=>t.occasion===occasionId);const selectedTemplate=useMemo(()=>getTemplate(templateId),[templateId]);const palette=palettes.find((p)=>p.id===theme)??palettes[0];
+function chooseOccasion(id:string){setOccasionId(id);const first=templates.find((t)=>t.occasion===id&&t.tier==="free")??templates.find((t)=>t.occasion===id);if(first)setTemplateId(first.id);}
+function saveDraft(event:React.FormEvent<HTMLFormElement>){event.preventDefault();if(!title.trim()||!host.trim()||!date){toast.error("Add the celebration name, your name and the date.");return;}if(occasionId==="custom"&&!customOccasion.trim()){toast.error("Name your custom occasion.");return;}const item=getTemplate(templateId);if(!item||item.tier==="premium"){toast.error("Premium templates need to be purchased before use.");return;}const id=crypto.randomUUID();const editToken=crypto.randomUUID()+crypto.randomUUID();const value:Draft={id,editToken,occasion:occasionId,customOccasion,template:templateId,title:title.trim(),host:host.trim(),date,message,theme,published:false,createdAt:new Date().toISOString()};localStorage.setItem("giftc:draft:"+id,JSON.stringify(value));localStorage.setItem("giftc:last-draft",id);setDraft(value);setStep(3);toast.success("Your draft has been saved in this browser.");}
+async function copyValue(value:string,label:string){try{await navigator.clipboard.writeText(value);toast.success(label+" copied.");}catch{toast.error("Clipboard access is unavailable in this browser.");}}
+if(!ready)return <main className="builder-page"/>;
+return <main className="builder-page"><header className="builder-header"><Link href="/" className="brand"><span className="brand-mark"><Gift size={20}/></span><span>giftc<span className="brand-dot">.</span></span></Link><div className="builder-progress"><span className={step>=1?"active":""}>01 Occasion</span><i/><span className={step>=2?"active":""}>02 Personalise</span><i/><span className={step>=3?"active":""}>03 Your links</span></div><Link href="/occasions" className="builder-exit"><ArrowLeft size={15}/> Exit</Link></header>
+<div className="builder-wrap"><div className="builder-intro"><div className="section-kicker">NO ACCOUNT. NO FUSS. JUST A LITTLE MAGIC.</div><h1>{step===3?"Your page is taking shape.":<>Let's make a moment<br/><em>worth remembering.</em></>}</h1><p>{step===1?"First, tell us what we're celebrating.":step===2?"Choose a free design and add the details that make it yours.":"Your draft is saved on this device. Keep your private edit link safe."}</p></div>
+{step===1&&<section className="occasion-picker"><div className="builder-section-title"><span>01</span><div><h2>Choose an occasion</h2><p>GIFTC has a place for all kinds of moments.</p></div></div><div className="occasion-picker-grid">{occasions.map((item)=><button type="button" key={item.id} className={occasionId===item.id?"occasion-pick selected":"occasion-pick"} onClick={()=>chooseOccasion(item.id)}><span>{item.emoji}</span><strong>{item.name}</strong>{occasionId===item.id&&<Check size={14}/>}</button>)}</div>{occasionId==="custom"&&<label className="field-label">What are you celebrating?<input value={customOccasion} onChange={(e)=>setCustomOccasion(e.target.value)} placeholder="e.g. New shop opening"/></label>}<button className="button button-primary button-large builder-submit" onClick={()=>setStep(2)}>Explore {occasion.name.toLowerCase()} templates <ArrowRight size={16}/></button></section>}
+{step===2&&<div className="builder-grid"><form className="builder-form" onSubmit={saveDraft}><section className="builder-section"><div className="builder-section-title"><span>01</span><div><h2>Your template</h2><p>Free templates are ready to use. Premium designs can be previewed and purchased separately.</p></div></div><div className="builder-template-list">{occasionTemplates.map((item)=><button type="button" key={item.id} onClick={()=>{if(item.tier==="premium"){window.location.href="/checkout?template="+item.id;return;}setTemplateId(item.id);}} className={templateId===item.id?"builder-template selected":"builder-template"}><span className="builder-template-swatch" style={{background:`linear-gradient(135deg,${item.palette[0]},${item.palette[1]})`}}>{occasion.emoji}</span><span className="builder-template-copy"><strong>{item.name}</strong><small>{item.description}</small></span><span className={item.tier==="premium"?"price-tag premium-price":"price-tag"}>{item.tier==="premium"?<><Crown size={11}/> Premium</>:"Free"}</span></button>)}</div><Link className="text-link" href={`/templates/${occasionId}`}>Browse all {occasion.name.toLowerCase()} templates <ArrowRight size={14}/></Link></section>
+<section className="builder-section"><div className="builder-section-title"><span>02</span><div><h2>Make it personal</h2><p>These details appear on your celebration page.</p></div></div><label className="field-label">Celebration title<input required value={title} onChange={(e)=>setTitle(e.target.value)} placeholder={occasionId==="wedding"?"e.g. Ama & Kojo's wedding":"e.g. Jasmine's special day"} maxLength={70}/></label><label className="field-label">Your name<input required value={host} onChange={(e)=>setHost(e.target.value)} placeholder="Who is creating this page?" maxLength={50}/></label><label className="field-label">Date<input required type="date" value={date} onChange={(e)=>setDate(e.target.value)}/></label><label className="field-label">Personal message<textarea rows={4} maxLength={500} value={message} onChange={(e)=>setMessage(e.target.value)}/></label><div className="field-hint">{message.length}/500</div></section>
+<section className="builder-section"><div className="builder-section-title"><span>03</span><div><h2>Choose your colours</h2><p>Basic colour choices are included with free templates.</p></div></div><div className="builder-palette-list">{palettes.map((p)=><button type="button" key={p.id} onClick={()=>setTheme(p.id)} className={theme===p.id?"palette-choice selected":"palette-choice"}><span><i style={{background:p.colors[0]}}/><i style={{background:p.colors[1]}}/></span>{p.name}{theme===p.id&&<Check size={13}/>}</button>)}</div></section><button className="button button-primary button-large builder-submit" type="submit">Save my free draft <ArrowRight size={16}/></button><p className="builder-disclaimer">No account required. Your draft is currently stored in this browser only.</p></form>
+<aside className="builder-preview"><div className="preview-label"><Sparkles size={14}/> LIVE PREVIEW <span>Updates as you type</span></div><div className="builder-preview-card" style={{background:palette.colors[1]}}><div className="builder-preview-top">{occasion.name.toUpperCase()} <span>✳</span></div><div className="builder-preview-art" style={{background:`linear-gradient(140deg,${palette.colors[0]},${selectedTemplate?.palette[1]??"#e9c8c1"})`}}><div className="builder-preview-initial">{(title.trim()[0]||occasion.emoji).toUpperCase()}</div><span>A MOMENT TO REMEMBER</span></div><div className="builder-preview-body"><small>A LITTLE CELEBRATION FOR</small><h2>{title||"Someone special"}</h2><p>{message}</p><div className="builder-preview-from">WITH LOVE, {host?host.toUpperCase():"YOUR PEOPLE"} ♡</div></div></div><div className="preview-tip"><LockKeyhole size={17}/><span><strong>Private edit link</strong>After saving, GIFTC gives you a private link to manage this page. Keep it somewhere safe.</span></div><div className="premium-upsell"><Crown size={17}/><div><strong>Want more creative control?</strong><p>Premium templates unlock custom typography, layouts, galleries, music and more.</p><Link href={`/templates/${occasionId}`}>Explore premium designs <ArrowRight size={13}/></Link></div></div></aside></div>}
+{step===3&&draft&&<section className="draft-success"><div className="draft-success-icon"><Check size={28}/></div><div className="section-kicker">YOUR DRAFT IS SAVED</div><h2>{draft.title}</h2><p>Your draft is stored in this browser for now. The links below are a prototype until cloud storage and secure edit-link access are connected.</p><div className="draft-link-row"><div><small>PUBLIC PAGE PREVIEW</small><strong>{typeof window!=="undefined"?window.location.origin:""}/celebration/{draft.id.slice(0,8)}</strong></div><button className="button button-ghost" onClick={()=>copyValue(window.location.origin+"/celebration/"+draft.id.slice(0,8),"Preview link")}><Copy size={15}/> Copy</button></div><div className="draft-link-row private-link"><div><small><LockKeyhole size={11}/> PRIVATE EDIT LINK — KEEP SECRET</small><strong>{typeof window!=="undefined"?window.location.origin:""}/edit/{draft.id}?key={draft.editToken.slice(0,8)}…</strong></div><button className="button button-ghost" onClick={()=>copyValue(window.location.origin+"/edit/"+draft.id+"?key="+draft.editToken,"Edit link")}><Copy size={15}/> Copy</button></div><div className="draft-warning">For this prototype, the full edit token is only held in this browser's local storage. Do not rely on these preview links as production-secure links yet.</div><button className="button button-primary button-large" onClick={()=>{setStep(2);setDraft(null);}}>Continue editing <ArrowRight size={15}/></button><Link className="text-link" href="/occasions">Create another celebration</Link></section>}
+</div></main>}
