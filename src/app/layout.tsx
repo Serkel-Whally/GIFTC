@@ -9,9 +9,9 @@ export const metadata: Metadata = {
     template: "%s | GIFTC",
   },
   description:
-    "Create beautiful, personalised celebration pages. Share the love, collect wishes, and make every milestone unforgettable with GIFTC.",
+    "Create beautiful, personalised celebration pages for birthdays, weddings, graduations, anniversaries and every moment worth celebrating. No account required.",
   applicationName: "GIFTC",
-  keywords: ["birthday", "celebration", "digital gifts", "birthday page", "GIFTC"],
+  keywords: ["celebration pages", "wedding invitations", "birthday pages", "graduation", "anniversary", "memorial tribute", "digital invitations", "GIFTC"],
   openGraph: {
     title: "GIFTC — Make every moment unforgettable",
     description: "A little page. A lot of love. Create a celebration worth remembering.",
