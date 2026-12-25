@@ -80,8 +80,7 @@ export default function HomePage() {
   }
 
   function createPage() {
-    setShowCreate(true);
-    toast("Your celebration starts here", { description: "The page builder is coming in the next release." });
+    window.location.href = "/create";
   }
 
   return (
@@ -105,7 +104,7 @@ export default function HomePage() {
           <a href="#birthday-preview" onClick={() => setMobileOpen(false)}>Explore a page</a>
         </nav>
         <div className="header-actions">
-          <button className="button button-ghost sign-in" onClick={() => toast("Accounts are coming soon.")}>Log in</button>
+          <button className="button button-ghost sign-in" onClick={() => { window.location.href = "/login"; }}>Log in</button>
           <button className="button button-primary header-cta" onClick={createPage}>Create your page <ArrowUpRight size={16} /></button>
         </div>
         <button className="mobile-toggle" aria-label={mobileOpen ? "Close menu" : "Open menu"} onClick={() => setMobileOpen(!mobileOpen)}>
