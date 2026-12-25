@@ -130,9 +130,20 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Current implementation status
 
-The current repository contains an early front-end MVP: a marketing page, a sample celebration builder, a sample dashboard, a sign-in/sign-up UI, and a public celebration route. These are demonstrations only. The current login and dashboard concepts do not match the approved guest-first product direction and should be replaced by a no-account creation and private edit-link experience.
+The repository now contains the first guest-first product slice:
 
-No real database persistence, anonymous edit-token system, payment processing, premium entitlements, email recovery, or production guestbook is connected yet. The product roadmap above is the intended direction; do not represent these backend features as implemented until they have been built and tested.
+- Multi-occasion catalogue covering birthdays, weddings and engagements, graduations, anniversaries, baby showers, Valentine's Day, Christmas and New Year, retirement, cultural and religious celebrations, memorials, and custom occasions.
+- Occasion-specific free and premium template catalogue.
+- Template marketplace pages with feature previews and clear free/premium labels.
+- Guest-first celebration builder with occasion selection, free-template selection, personal details, theme choices, and live preview.
+- Browser-local draft saving and a prototype public celebration page with a local guestbook.
+- Premium checkout preview that clearly states payments are not enabled yet.
+- Homepage redesigned around the no-account free/premium model.
+- Removed account-first login and dashboard routes.
+
+**Prototype limitations:** drafts and guestbook entries are currently stored in the visitor's browser localStorage. They are not yet stored in a shared database, so public links will not work across different devices or browsers. The edit link is a demonstration and is not yet protected by server-side token verification. Premium checkout is not connected to a payment provider, and no premium entitlement can be granted yet.
+
+Before public launch, implement cloud persistence, server-generated edit credentials, verified payment webhooks, premium entitlements, media storage, email-based edit-link recovery, rate limiting, moderation, and privacy/retention controls. Do not treat browser-local storage or a client-side success state as production security.
 
 ## Environment variables
 
