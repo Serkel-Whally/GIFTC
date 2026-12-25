@@ -1,0 +1,8 @@
+import Link from "next/link";
+import { ArrowLeft, Gift, Heart, MessageCircle, Sparkles } from "lucide-react";
+
+export default async function CelebrationPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const title = decodeURIComponent(slug).replace(/[-_]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+  return <main className="public-celebration"><header><Link href="/" className="brand"><span className="brand-mark"><Gift size={20}/></span><span>giftc<span className="brand-dot">.</span></span></Link><Link href="/create" className="public-create">Make your own <span>↗</span></Link></header><section className="public-celebration-card"><div className="public-eyebrow"><Sparkles size={14}/> A DAY ALL ABOUT YOU <Sparkles size={14}/></div><div className="public-hero-art"><div className="public-initial">{title.charAt(0) || "J"}</div><span>THE BIRTHDAY STAR</span></div><div className="public-card-content"><span className="section-kicker">A LITTLE CELEBRATION FOR</span><h1>{title || "Someone special"}<em>'s day.</em></h1><p>May this next chapter be your most beautiful one yet. Here's to more laughter, more love, and everything you've been wishing for.</p><div className="public-divider">✳</div><div className="public-signoff">WITH LOVE, YOUR PEOPLE <Heart size={14} fill="currentColor"/></div></div><div className="public-demo-note"><MessageCircle size={15}/> This is a sample public page. Connect an account and database to save and personalise real celebrations.</div></section><footer><span>Made for moments that matter.</span><Link href="/create">Create a celebration <ArrowLeft size={13}/></Link></footer></main>;
+}
