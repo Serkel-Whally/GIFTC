@@ -38,9 +38,12 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Current experience
 
 - Responsive GIFTC marketing and landing page
-- Birthday page visual preview
+- Interactive celebration builder with live theme and message preview
+- Shareable celebration route with clear demo-state messaging
+- Dashboard workspace preview with celebration cards and summary stats
+- Sign-up and login UI with basic client-side validation
 - Interactive sample birthday wishes (client-side demo state)
-- Responsive mobile navigation
+- Responsive navigation and mobile layouts
 - Celebration feature and gift idea sections
 
 ## Product roadmap
@@ -59,4 +62,4 @@ Supabase and email/payment integrations are not connected yet. When they are add
 
 ## Project status
 
-The current landing page is a front-end foundation. The page builder, authentication, persistence, and real gift payments are roadmap items and are not represented as working backend features yet.
+The current application is a front-end MVP foundation. The builder, dashboard, public celebration route, and authentication screens are UI demonstrations; they do not yet persist data or authenticate users. Supabase, image storage, email delivery, guestbook persistence, and real gift payments remain roadmap items and are not represented as working backend features yet.
